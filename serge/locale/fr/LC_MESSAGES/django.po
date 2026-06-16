@@ -1,0 +1,798 @@
+# French translation for Leader in the Making
+# Copyright (C) 2026 Serges Niyondiko
+msgid ""
+msgstr ""
+"Project-Id-Version: leader-in-the-making 1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-06-11 00:00+0200\n"
+"PO-Revision-Date: 2026-06-11 00:00+0200\n"
+"Last-Translator: Serges Niyondiko\n"
+"Language-Team: French\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+# ── Navigation ──────────────────────────────────────────────────────────────
+msgid "Home"
+msgstr "Accueil"
+
+msgid "Bookstore"
+msgstr "Librairie"
+
+msgid "Articles"
+msgstr "Articles"
+
+msgid "About"
+msgstr "À Propos"
+
+msgid "Services"
+msgstr "Services"
+
+msgid "Contact"
+msgstr "Contact"
+
+msgid "English"
+msgstr "Anglais"
+
+msgid "French"
+msgstr "Français"
+
+# ── Site-wide ────────────────────────────────────────────────────────────────
+msgid "Leader in the Making"
+msgstr "Leader en Herbe"
+
+msgid "Awaken the leader that lies within you"
+msgstr "Réveillez le leader qui sommeille en vous"
+
+msgid "Awaken the leader within you"
+msgstr "Réveillez le leader en vous"
+
+msgid "a bilingual bookstore and leadership development platform."
+msgstr "une librairie bilingue et une plateforme de développement du leadership."
+
+msgid "All rights reserved."
+msgstr "Tous droits réservés."
+
+msgid "Designed with excellence."
+msgstr "Conçu avec excellence."
+
+msgid "by"
+msgstr "par"
+
+msgid "Learn More"
+msgstr "En Savoir Plus"
+
+msgid "Read More"
+msgstr "Lire Plus"
+
+msgid "Contact Us"
+msgstr "Nous Contacter"
+
+msgid "Back to Bookstore"
+msgstr "Retour à la Librairie"
+
+msgid "Need help? Contact us"
+msgstr "Besoin d'aide ? Contactez-nous"
+
+# ── Footer ───────────────────────────────────────────────────────────────────
+msgid "Explore"
+msgstr "Explorer"
+
+msgid "About the Author"
+msgstr "À Propos de l'Auteur"
+
+msgid "Contact & Bookings"
+msgstr "Contact & Réservations"
+
+msgid "Articles & Insights"
+msgstr "Articles & Perspectives"
+
+msgid "Get in Touch"
+msgstr "Nous Contacter"
+
+msgid "Send a Message"
+msgstr "Envoyer un Message"
+
+msgid "Chat with Serges"
+msgstr "Discuter avec Serges"
+
+msgid "WhatsApp"
+msgstr "WhatsApp"
+
+msgid "Languages"
+msgstr "Langues"
+
+msgid "English & French"
+msgstr "Anglais & Français"
+
+# ── Home page ────────────────────────────────────────────────────────────────
+msgid "New Release"
+msgstr "Nouvelle Parution"
+
+msgid "Explore the Book"
+msgstr "Découvrir le Livre"
+
+msgid "Visit Bookstore"
+msgstr "Visiter la Librairie"
+
+msgid "Read Leadership Articles"
+msgstr "Lire les Articles sur le Leadership"
+
+msgid "Book"
+msgstr "Livre"
+
+msgid "Subscribers & Readers"
+msgstr "Abonnés & Lecteurs"
+
+msgid "Format"
+msgstr "Format"
+
+msgid "Bilingual Edition"
+msgstr "Édition Bilingue"
+
+msgid "Author Hub"
+msgstr "Centre de l'Auteur"
+
+msgid "Meet the Author"
+msgstr "Rencontrez l'Auteur"
+
+msgid "Leadership Coach & Author"
+msgstr "Coach en Leadership & Auteur"
+
+msgid "Read Serges' Full Story"
+msgstr "Lire l'Histoire Complète de Serges"
+
+msgid "Featured Title"
+msgstr "Titre Vedette"
+
+msgid "Discover how you can shape your character and influence others effectively."
+msgstr "Découvrez comment façonner votre caractère et influencer les autres efficacement."
+
+msgid "What You'll Learn:"
+msgstr "Ce Que Vous Apprendrez :"
+
+msgid "Price"
+msgstr "Prix"
+
+msgid "Order via WhatsApp"
+msgstr "Commander via WhatsApp"
+
+msgid "Latest Articles & Insights"
+msgstr "Derniers Articles & Perspectives"
+
+msgid "View All Articles"
+msgstr "Voir Tous les Articles"
+
+msgid "Read Article"
+msgstr "Lire l'Article"
+
+msgid "No articles published yet."
+msgstr "Aucun article publié pour l'instant."
+
+msgid "What Readers Say"
+msgstr "Ce Que Disent les Lecteurs"
+
+msgid "Join the Leadership Journey"
+msgstr "Rejoignez le Parcours du Leadership"
+
+msgid "Subscribe to get exclusive leadership insights, articles, and book updates directly in your inbox. No spam. Unsubscribe anytime."
+msgstr "Abonnez-vous pour recevoir des perspectives exclusives sur le leadership, des articles et des mises à jour directement dans votre boîte mail. Pas de spam. Désinscription à tout moment."
+
+msgid "How I Can Help You"
+msgstr "Comment Je Peux Vous Aider"
+
+msgid "Conferences, training programs, and coaching — designed to awaken the leader within every person."
+msgstr "Conférences, programmes de formation et coaching — conçus pour éveiller le leader en chaque personne."
+
+msgid "Inspiring keynotes for youth, students, churches, companies, and organizations. Tailored to spark leadership in any audience."
+msgstr "Conférences inspirantes pour les jeunes, étudiants, églises, entreprises et organisations. Adaptées pour éveiller le leadership dans chaque auditoire."
+
+msgid "Practical leadership programs combining teaching, workshops, and coaching support. Available in-person or online."
+msgstr "Programmes pratiques de leadership combinant enseignement, ateliers et coaching. Disponibles en présentiel ou en ligne."
+
+msgid "One-on-one or group coaching to clarify your vision, break barriers, and grow into the leader you were made to be."
+msgstr "Coaching individuel ou en groupe pour clarifier votre vision, briser les obstacles et devenir le leader que vous êtes destiné à être."
+
+msgid "View All Services"
+msgstr "Voir Tous les Services"
+
+# ── Services page ────────────────────────────────────────────────────────────
+msgid "What I Offer"
+msgstr "Ce Que J'Offre"
+
+msgid "Conferences, training programs, and coaching designed to awaken the leader within every person."
+msgstr "Conférences, programmes de formation et coaching conçus pour éveiller le leader en chaque personne."
+
+msgid "Inspiring keynotes and talks for organizations, churches, schools, and youth groups."
+msgstr "Conférences et présentations inspirantes pour les organisations, églises, écoles et groupes de jeunes."
+
+msgid "Practical leadership programs delivered in-person or online with workshops and coaching support."
+msgstr "Programmes pratiques de leadership dispensés en présentiel ou en ligne avec ateliers et coaching."
+
+msgid "Personalized one-on-one or group coaching to help you clarify your vision and reach your goals."
+msgstr "Coaching personnalisé individuel ou en groupe pour clarifier votre vision et atteindre vos objectifs."
+
+msgid "Inspiring Conferences"
+msgstr "Conférences Inspirantes"
+
+msgid "I deliver engaging and impactful conferences for youth, students, churches, companies, associations, and organizations. Every session is tailored to awaken the leadership potential within each audience."
+msgstr "Je délivre des conférences engageantes et impactantes pour les jeunes, étudiants, églises, entreprises, associations et organisations. Chaque session est adaptée pour éveiller le potentiel de leadership de chaque auditoire."
+
+msgid "Audiences"
+msgstr "Publics"
+
+msgid "Young people"
+msgstr "Jeunes"
+
+msgid "Students"
+msgstr "Étudiants"
+
+msgid "Churches"
+msgstr "Églises"
+
+msgid "Companies"
+msgstr "Entreprises"
+
+msgid "Associations"
+msgstr "Associations"
+
+msgid "Organizations"
+msgstr "Organisations"
+
+msgid "Popular Topics"
+msgstr "Thèmes Populaires"
+
+msgid "How to discover your potential"
+msgstr "Comment découvrir votre potentiel"
+
+msgid "Overcome fear and doubt"
+msgstr "Surmonter la peur et le doute"
+
+msgid "Principles of effective leadership"
+msgstr "Principes d'un leadership efficace"
+
+msgid "Developing a vision for your life"
+msgstr "Développer une vision pour votre vie"
+
+msgid "The art of positive influence"
+msgstr "L'art de l'influence positive"
+
+msgid "Book a Conference"
+msgstr "Réserver une Conférence"
+
+msgid "Leadership Training Programs"
+msgstr "Programmes de Formation en Leadership"
+
+msgid "Practical programs designed to develop leadership skills at every level. Training combines teaching, hands-on workshops, and coaching support for maximum impact."
+msgstr "Programmes pratiques conçus pour développer les compétences en leadership à tous les niveaux. La formation combine enseignement, ateliers pratiques et coaching pour un impact maximum."
+
+msgid "Available Modules"
+msgstr "Modules Disponibles"
+
+msgid "Personal Leadership"
+msgstr "Leadership Personnel"
+
+msgid "Transformational Leadership"
+msgstr "Leadership Transformationnel"
+
+msgid "Leader Communication"
+msgstr "Communication du Leader"
+
+msgid "Time Management"
+msgstr "Gestion du Temps"
+
+msgid "Teamwork"
+msgstr "Travail en Équipe"
+
+msgid "Decision-Making"
+msgstr "Prise de Décision"
+
+msgid "Conflict Resolution"
+msgstr "Résolution de Conflits"
+
+msgid "In-Person"
+msgstr "En Présentiel"
+
+msgid "Online"
+msgstr "En Ligne"
+
+msgid "Hybrid"
+msgstr "Hybride"
+
+msgid "Register for Training"
+msgstr "S'inscrire à la Formation"
+
+msgid "Coaching Programs"
+msgstr "Programmes de Coaching"
+
+msgid "Coaching helps leaders improve their performance, effectiveness, and ability to influence. Whether you need individual or group support, every program is personalized to your unique journey."
+msgstr "Le coaching aide les leaders à améliorer leurs performances, leur efficacité et leur capacité d'influence. Que vous ayez besoin d'un soutien individuel ou en groupe, chaque programme est personnalisé selon votre parcours unique."
+
+msgid "Individual Coaching"
+msgstr "Coaching Individuel"
+
+msgid "Develop leadership"
+msgstr "Développer le leadership"
+
+msgid "Clarify vision"
+msgstr "Clarifier la vision"
+
+msgid "Build self-confidence"
+msgstr "Développer la confiance en soi"
+
+msgid "Achieve goals"
+msgstr "Atteindre ses objectifs"
+
+msgid "Overcome personal barriers"
+msgstr "Surmonter les obstacles personnels"
+
+msgid "Group Coaching"
+msgstr "Coaching de Groupe"
+
+msgid "Designed for teams, young leaders, and entrepreneurs. Collaborative coaching to grow and lead together."
+msgstr "Conçu pour les équipes, les jeunes leaders et les entrepreneurs. Un coaching collaboratif pour grandir et diriger ensemble."
+
+msgid "Request Coaching"
+msgstr "Demander un Coaching"
+
+msgid "Why Coaching?"
+msgstr "Pourquoi le Coaching ?"
+
+msgid "Gain clarity on your purpose and direction"
+msgstr "Acquérir de la clarté sur votre mission et votre direction"
+
+msgid "Identify and break through personal barriers"
+msgstr "Identifier et surmonter les obstacles personnels"
+
+msgid "Develop the confidence to lead with impact"
+msgstr "Développer la confiance pour diriger avec impact"
+
+msgid "Build accountability and measurable progress"
+msgstr "Créer de la responsabilité et des progrès mesurables"
+
+msgid "Unlock your full leadership potential"
+msgstr "Libérer votre plein potentiel de leadership"
+
+msgid "Ready to Begin?"
+msgstr "Prêt à Commencer ?"
+
+msgid "Whether you want to book a conference, join a training, or start a coaching journey — reach out and let's talk."
+msgstr "Que vous souhaitiez réserver une conférence, rejoindre une formation ou commencer un parcours de coaching — contactez-nous et parlons-en."
+
+msgid "Contact Serges"
+msgstr "Contacter Serges"
+
+msgid "Explore the Books"
+msgstr "Explorer les Livres"
+
+# ── About page ────────────────────────────────────────────────────────────────
+msgid "About"
+msgstr "À Propos"
+
+msgid "Leadership Author, Coach & Speaker"
+msgstr "Auteur, Coach & Conférencier en Leadership"
+
+msgid "My Story"
+msgstr "Mon Histoire"
+
+msgid "Core Values"
+msgstr "Valeurs Fondamentales"
+
+msgid "Service – Love – Sacrifice"
+msgstr "Service – Amour – Sacrifice"
+
+msgid "Service"
+msgstr "Service"
+
+msgid "Love"
+msgstr "Amour"
+
+msgid "Sacrifice"
+msgstr "Sacrifice"
+
+msgid "Africa & Worldwide"
+msgstr "Afrique & International"
+
+# ── Bookstore / Book Detail ───────────────────────────────────────────────────
+msgid "Available Now"
+msgstr "Disponible Maintenant"
+
+msgid "About the Book"
+msgstr "À Propos du Livre"
+
+msgid "Who Is This Book For?"
+msgstr "À Qui S'adresse Ce Livre ?"
+
+msgid "Table of Contents"
+msgstr "Table des Matières"
+
+msgid "Buy Now — $"
+msgstr "Acheter — $"
+
+msgid "Already purchased? Get your access link"
+msgstr "Déjà acheté ? Obtenez votre lien d'accès"
+
+msgid "Books"
+msgstr "Livres"
+
+# ── Checkout ─────────────────────────────────────────────────────────────────
+msgid "Checkout"
+msgstr "Paiement"
+
+msgid "Your Order"
+msgstr "Votre Commande"
+
+msgid "Total"
+msgstr "Total"
+
+msgid "Secure payment via Flywire. No account required."
+msgstr "Paiement sécurisé via Flywire. Aucun compte requis."
+
+msgid "Complete your purchase"
+msgstr "Finalisez votre achat"
+
+msgid "You'll receive instant download access by email."
+msgstr "Vous recevrez un accès de téléchargement instantané par e-mail."
+
+msgid "Full Name"
+msgstr "Nom Complet"
+
+msgid "Email Address"
+msgstr "Adresse E-mail"
+
+msgid "Your download link will be sent here."
+msgstr "Votre lien de téléchargement vous sera envoyé ici."
+
+msgid "Proceed to Payment"
+msgstr "Procéder au Paiement"
+
+msgid "By purchasing you agree to our terms. Payments are processed securely by Flywire."
+msgstr "En achetant, vous acceptez nos conditions. Les paiements sont traités en toute sécurité par Flywire."
+
+msgid "Back to book"
+msgstr "Retour au livre"
+
+msgid "Please fill in your name and email."
+msgstr "Veuillez renseigner votre nom et votre e-mail."
+
+msgid "Order Received!"
+msgstr "Commande Reçue !"
+
+msgid "Amount"
+msgstr "Montant"
+
+msgid "Email"
+msgstr "E-mail"
+
+msgid "Online payment not yet activated"
+msgstr "Paiement en ligne pas encore activé"
+
+msgid "Our secure online payment system is being activated. To complete your purchase, please use one of these options:"
+msgstr "Notre système de paiement en ligne sécurisé est en cours d'activation. Pour finaliser votre achat, veuillez utiliser l'une de ces options :"
+
+msgid "Order via WhatsApp —"
+msgstr "Commander via WhatsApp —"
+
+msgid "click here to chat"
+msgstr "cliquez ici pour discuter"
+
+msgid "Contact us directly —"
+msgstr "Contactez-nous directement —"
+
+msgid "send a message"
+msgstr "envoyer un message"
+
+msgid "with your order details."
+msgstr "avec les détails de votre commande."
+
+msgid "Your order reference:"
+msgstr "Référence de votre commande :"
+
+msgid "Payment Confirmed!"
+msgstr "Paiement Confirmé !"
+
+msgid "Thank you for your purchase. A secure download link has been sent to your email. Check your inbox — it may take a few minutes."
+msgstr "Merci pour votre achat. Un lien de téléchargement sécurisé a été envoyé à votre e-mail. Vérifiez votre boîte de réception — cela peut prendre quelques minutes."
+
+msgid "You purchased"
+msgstr "Vous avez acheté"
+
+msgid "Didn't get the email?"
+msgstr "Vous n'avez pas reçu l'e-mail ?"
+
+msgid "Request your access link"
+msgstr "Demander votre lien d'accès"
+
+msgid "Processing your payment…"
+msgstr "Traitement de votre paiement…"
+
+msgid "Your payment is being verified. If it was successful, you'll receive your download link by email within a few minutes."
+msgstr "Votre paiement est en cours de vérification. S'il a été effectué avec succès, vous recevrez votre lien de téléchargement par e-mail dans quelques minutes."
+
+msgid "Already paid and no email?"
+msgstr "Déjà payé et pas d'e-mail ?"
+
+msgid "Request your access link here"
+msgstr "Demandez votre lien d'accès ici"
+
+msgid "Processing Payment"
+msgstr "Traitement du Paiement"
+
+# ── Access link system ────────────────────────────────────────────────────────
+msgid "Access My Book"
+msgstr "Accéder à Mon Livre"
+
+msgid "Check your email"
+msgstr "Vérifiez votre e-mail"
+
+msgid "Try another email"
+msgstr "Essayer un autre e-mail"
+
+msgid "Contact Support"
+msgstr "Contacter le Support"
+
+msgid "Please enter your email address."
+msgstr "Veuillez saisir votre adresse e-mail."
+
+msgid "The link is valid for 48 hours. Check your spam folder if you don't see it."
+msgstr "Le lien est valide 48 heures. Vérifiez votre dossier spam si vous ne le voyez pas."
+
+msgid "Already purchased?"
+msgstr "Déjà acheté ?"
+
+msgid "Enter your email and we'll send you a secure link to access your book."
+msgstr "Saisissez votre e-mail et nous vous enverrons un lien sécurisé pour accéder à votre livre."
+
+msgid "Email address used at purchase"
+msgstr "Adresse e-mail utilisée lors de l'achat"
+
+msgid "Send Me My Access Link"
+msgstr "Envoyer Mon Lien d'Accès"
+
+msgid "Haven't purchased yet?"
+msgstr "Pas encore acheté ?"
+
+msgid "Visit the Bookstore"
+msgstr "Visiter la Librairie"
+
+msgid "Need help?"
+msgstr "Besoin d'aide ?"
+
+msgid "Contact us"
+msgstr "Nous contacter"
+
+msgid "Verified Purchase"
+msgstr "Achat Vérifié"
+
+msgid "Your book is ready!"
+msgstr "Votre livre est prêt !"
+
+msgid "Click below to download your PDF. This link will expire in 48 hours, but you can always request a new one."
+msgstr "Cliquez ci-dessous pour télécharger votre PDF. Ce lien expirera dans 48 heures, mais vous pouvez toujours en demander un nouveau."
+
+msgid "Download"
+msgstr "Télécharger"
+
+msgid "Having trouble? Contact via WhatsApp"
+msgstr "Un problème ? Contactez via WhatsApp"
+
+msgid "Chat on WhatsApp"
+msgstr "Discuter sur WhatsApp"
+
+msgid "File not yet available"
+msgstr "Fichier pas encore disponible"
+
+msgid "The digital file for this book hasn't been uploaded yet. Please contact us and we'll send it to you directly."
+msgstr "Le fichier numérique de ce livre n'a pas encore été téléchargé. Veuillez nous contacter et nous vous l'enverrons directement."
+
+msgid "Back to Bookstore"
+msgstr "Retour à la Librairie"
+
+msgid "Need a new link?"
+msgstr "Besoin d'un nouveau lien ?"
+
+msgid "This page is secured with a private link. Do not share the URL."
+msgstr "Cette page est sécurisée avec un lien privé. Ne partagez pas l'URL."
+
+msgid "This link has expired"
+msgstr "Ce lien a expiré"
+
+msgid "Access links are valid for 48 hours. Request a new one below — it's instant and free, no account needed."
+msgstr "Les liens d'accès sont valides 48 heures. Demandez-en un nouveau ci-dessous — c'est instantané et gratuit, sans compte nécessaire."
+
+msgid "Get a New Access Link"
+msgstr "Obtenir un Nouveau Lien d'Accès"
+
+msgid "Problems?"
+msgstr "Des problèmes ?"
+
+msgid "Link not found"
+msgstr "Lien introuvable"
+
+msgid "This access link is invalid or has been deactivated. If you believe this is an error, request a new link with your email below."
+msgstr "Ce lien d'accès est invalide ou a été désactivé. Si vous pensez qu'il s'agit d'une erreur, demandez un nouveau lien avec votre e-mail ci-dessous."
+
+msgid "Request Access Link"
+msgstr "Demander un Lien d'Accès"
+
+msgid "Invalid Link"
+msgstr "Lien Invalide"
+
+msgid "Link Expired"
+msgstr "Lien Expiré"
+
+msgid "Access"
+msgstr "Accès"
+
+# ── Newsletter ────────────────────────────────────────────────────────────────
+msgid "Subscribe"
+msgstr "S'abonner"
+
+msgid "Your email address"
+msgstr "Votre adresse e-mail"
+
+msgid "Subscribe to Newsletter"
+msgstr "S'abonner à la Newsletter"
+
+msgid "Thank you for subscribing!"
+msgstr "Merci pour votre abonnement !"
+
+# ── Contact ───────────────────────────────────────────────────────────────────
+msgid "Get in Touch"
+msgstr "Prendre Contact"
+
+msgid "Your Name"
+msgstr "Votre Nom"
+
+msgid "Subject"
+msgstr "Sujet"
+
+msgid "Message"
+msgstr "Message"
+
+msgid "Send Message"
+msgstr "Envoyer le Message"
+
+msgid "Thank you for your message! Serges will get back to you soon."
+msgstr "Merci pour votre message ! Serges vous répondra bientôt."
+
+msgid "Please fill in all required fields."
+msgstr "Veuillez remplir tous les champs obligatoires."
+
+msgid "Email Address"
+msgstr "Adresse E-mail"
+
+# ── Articles ──────────────────────────────────────────────────────────────────
+msgid "All Articles"
+msgstr "Tous les Articles"
+
+msgid "Leadership Insights"
+msgstr "Perspectives sur le Leadership"
+
+msgid "Published"
+msgstr "Publié"
+
+msgid "Share this article"
+msgstr "Partager cet article"
+
+# ── Meta / SEO ────────────────────────────────────────────────────────────────
+msgid "Awaken the leader that lies within you. Brand and books by Serges Niyondiko."
+msgstr "Réveillez le leader qui sommeille en vous. Marque et livres de Serges Niyondiko."
+
+# ── Admin labels (models) ────────────────────────────────────────────────────
+msgid "Title (English)"
+msgstr "Titre (Anglais)"
+
+msgid "Title (French)"
+msgstr "Titre (Français)"
+
+msgid "Price (USD)"
+msgstr "Prix (USD)"
+
+msgid "WhatsApp Order Link"
+msgstr "Lien de commande WhatsApp"
+
+msgid "Is Published"
+msgstr "Est Publié"
+
+msgid "Is Featured (Homepage Book)"
+msgstr "Est en Vedette (Livre Page d'Accueil)"
+
+msgid "Digital Book File (PDF)"
+msgstr "Fichier Numérique du Livre (PDF)"
+
+msgid "Buyer Email"
+msgstr "E-mail de l'Acheteur"
+
+msgid "Access Token"
+msgstr "Jeton d'Accès"
+
+msgid "Token Expires At"
+msgstr "Expiration du Jeton"
+
+msgid "Is Active"
+msgstr "Est Actif"
+
+msgid "Purchase Record"
+msgstr "Enregistrement d'Achat"
+
+msgid "Purchase Records"
+msgstr "Enregistrements d'Achats"
+
+msgid "Checkout Session"
+msgstr "Session de Paiement"
+
+msgid "Checkout Sessions"
+msgstr "Sessions de Paiement"
+
+msgid "Buyer Name"
+msgstr "Nom de l'Acheteur"
+
+msgid "Status"
+msgstr "Statut"
+
+msgid "Pending"
+msgstr "En Attente"
+
+msgid "Paid"
+msgstr "Payé"
+
+msgid "Failed"
+msgstr "Échoué"
+
+msgid "Cancelled"
+msgstr "Annulé"
+
+msgid "Confirmed"
+msgstr "Confirmé"
+
+msgid "Delivered"
+msgstr "Livré"
+
+msgid "Order"
+msgstr "Commande"
+
+msgid "Orders"
+msgstr "Commandes"
+
+msgid "Analytics"
+msgstr "Analytiques"
+
+msgid "Media Library"
+msgstr "Médiathèque"
+
+# ── Standalone nav/section labels ───────────────────────────────────────────
+msgid "Conferences"
+msgstr "Conférences"
+
+msgid "Training"
+msgstr "Formation"
+
+msgid "Available Now"
+msgstr "Disponible Maintenant"
+
+msgid "What I Offer"
+msgstr "Ce Que J'Offre"
+
+msgid "Author"
+msgstr "Auteur"
+
+msgid "Speaker"
+msgstr "Conférencier"
+
+msgid "Coach"
+msgstr "Coach"
+
+msgid "Bilingual"
+msgstr "Bilingue"
+
+msgid "Download"
+msgstr "Télécharger"
+
+msgid "Access"
+msgstr "Accès"
+
+msgid "Search"
+msgstr "Rechercher"

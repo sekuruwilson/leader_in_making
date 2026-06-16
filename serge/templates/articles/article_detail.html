@@ -1,0 +1,115 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{{ article.title }} | {{ site_settings.author_name }}{% endblock %}
+{% block meta_description %}{{ article.meta_description }}{% endblock %}
+
+{% block content %}
+<article class="bg-white">
+    <!-- Article Header -->
+    <header class="bg-slate-50 border-b border-slate-100 py-16 sm:py-24">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-6">
+            <span class="text-xs font-bold text-gold uppercase tracking-widest">
+                {{ article.published_date|date:"F d, Y" }}
+            </span>
+            <h1 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-extrabold text-navy leading-tight max-w-3xl mx-auto">
+                {{ article.title }}
+            </h1>
+            <div class="flex items-center justify-center gap-3">
+                {% if site_settings.author_photo %}
+                <img src="{{ site_settings.author_photo.url }}" alt="{{ site_settings.author_name }}" class="w-10 h-10 rounded-full object-cover">
+                {% endif %}
+                <span class="text-sm font-semibold text-slate-600">{% translate "Written by" %} {{ site_settings.author_name }}</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Article Body & Layout -->
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+            
+            <!-- Share tools (Left column on desktop) -->
+            <div class="lg:col-span-1 lg:sticky lg:top-28 flex lg:flex-col items-center justify-center lg:justify-start gap-4">
+                <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 hidden lg:block">{% translate "Share" %}</span>
+                <!-- Twitter/X -->
+                <a href="https://twitter.com/intent/tweet?text={{ article.title|urlencode }}&url={{ request.build_absolute_uri|urlencode }}" target="_blank" rel="noopener" class="w-10 h-10 rounded-full border border-slate-200 flex items-center justify-center text-slate-400 hover:text-navy hover:border-navy transition-colors" aria-label="Share on X">
+                    <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                </a>
+                <!-- Facebook -->
+                <a href="https://www.facebook.com/sharer/sharer.php?u={{ request.build_absolute_uri|urlencode }}" target="_blank" rel="noopener" class="w-10 h-10 rounded-full border border-slate-200 flex items-center justify-center text-slate-400 hover:text-navy hover:border-navy transition-colors" aria-label="Share on Facebook">
+                    <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M9 8H7v3h2v9h4v-9h3.6l.4-3H13V6c0-.5.5-1 1-1h3V1H14c-2.8 0-5 2.2-5 5v2z"/></svg>
+                </a>
+                <!-- LinkedIn -->
+                <a href="https://www.linkedin.com/sharing/share-offsite/?url={{ request.build_absolute_uri|urlencode }}" target="_blank" rel="noopener" class="w-10 h-10 rounded-full border border-slate-200 flex items-center justify-center text-slate-400 hover:text-navy hover:border-navy transition-colors" aria-label="Share on LinkedIn">
+                    <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.779-1.75-1.75s.784-1.75 1.75-1.75 1.75.779 1.75 1.75-.784 1.75-1.75 1.75zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+                </a>
+            </div>
+            
+            <!-- Article Content (Middle columns) -->
+            <div class="lg:col-span-11 space-y-8">
+                {% if article.featured_image %}
+                <div class="rounded-2xl overflow-hidden shadow-lg border border-slate-100 max-h-[500px]">
+                    <img src="{{ article.featured_image.url }}" alt="{{ article.title }}" class="w-full h-full object-cover">
+                </div>
+                {% endif %}
+                
+                <!-- Main HTML Text -->
+                <div class="prose prose-slate prose-lg max-w-none font-light leading-relaxed text-slate-700 space-y-6">
+                    {{ article.content|safe }}
+                </div>
+                
+                <!-- Bilingual Notice Fallback (shows only if in French but French content is missing) -->
+                {% get_current_language as LANGUAGE_CODE %}
+                {% if LANGUAGE_CODE == 'fr' and not article.content_fr %}
+                <div class="p-4 bg-gold/5 border border-gold/20 rounded-lg text-slate-600 text-xs italic">
+                    {% translate "Note: This article is currently only available in English." %}
+                </div>
+                {% endif %}
+            </div>
+            
+        </div>
+    </div>
+</article>
+
+<!-- Recent Articles Suggestions -->
+{% if recent_articles %}
+<section class="py-20 bg-slate-50 border-t border-slate-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="space-y-2 mb-12 text-center sm:text-left">
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-navy">{% translate "Recommended Reading" %}</h2>
+            <div class="w-12 h-1 bg-gold mx-auto sm:mx-0"></div>
+        </div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {% for rec in recent_articles %}
+            <article class="bg-white rounded-xl shadow-sm overflow-hidden border border-slate-200/60 flex flex-col justify-between hover:shadow-md transition-all duration-300 group">
+                <div>
+                    <a href="{% url 'articles:article_detail' rec.slug %}" class="block h-40 overflow-hidden bg-slate-100">
+                        {% if rec.featured_image %}
+                        <img src="{{ rec.featured_image.url }}" alt="{{ rec.title }}" class="w-full h-full object-cover group-hover:scale-103 transition-transform duration-500">
+                        {% else %}
+                        <div class="w-full h-full bg-gradient-to-br from-lightblue to-navy/15 flex items-center justify-center text-navy/40">
+                            <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 4a2 2 0 00-2-2m2 2a2 2 0 002-2V8a2 2 0 00-2-2h-2"></path></svg>
+                        </div>
+                        {% endif %}
+                    </a>
+                    <div class="p-5 space-y-2">
+                        <span class="text-[9px] font-bold text-gold uppercase tracking-widest block">{{ rec.published_date|date:"M d, Y" }}</span>
+                        <h3 class="font-serif text-lg font-bold text-navy group-hover:text-gold transition-colors leading-snug">
+                            <a href="{% url 'articles:article_detail' rec.slug %}">{{ rec.title }}</a>
+                        </h3>
+                    </div>
+                </div>
+                <div class="p-5 pt-0 mt-2">
+                    <a href="{% url 'articles:article_detail' rec.slug %}" class="text-navy group-hover:text-gold text-xs font-bold flex items-center gap-1.5 transition-colors">
+                        {% translate "Read" %}
+                        <svg class="w-3.5 h-3.5 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                    </a>
+                </div>
+            </article>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,78 @@
+{% extends "admin/base_site.html" %}
+{% load i18n %}
+
+{% block title %}Media Library | Leader in the Making Admin{% endblock %}
+
+{% block content %}
+<div id="content-main">
+
+  <!-- Header Banner -->
+  <div style="background:linear-gradient(135deg,#0F253B,#1A3C5E,#255482);border-radius:14px;padding:28px 32px;margin-bottom:24px;display:flex;align-items:center;justify-content:space-between;">
+    <div style="display:flex;align-items:center;gap:18px;">
+      <div style="width:52px;height:52px;background:rgba(201,136,42,.15);border:2px solid rgba(201,136,42,.4);border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+        <svg width="26" height="26" fill="none" viewBox="0 0 24 24">
+          <path stroke="#C9882A" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"
+                d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+        </svg>
+      </div>
+      <div>
+        <p style="color:rgba(255,255,255,.55);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;margin:0 0 4px;">Uploads</p>
+        <h2 style="font-family:'Playfair Display',serif;color:#fff;font-size:24px;font-weight:700;margin:0;">Media Library</h2>
+      </div>
+    </div>
+    <div style="background:rgba(255,255,255,.1);border-radius:10px;padding:12px 20px;text-align:center;">
+      <span style="display:block;color:#C9882A;font-size:24px;font-weight:800;line-height:1;">{{ total_files }}</span>
+      <span style="color:rgba(255,255,255,.5);font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.6px;">Total Files</span>
+    </div>
+  </div>
+
+  {% for group in media_groups %}
+  <div style="background:#fff;border-radius:14px;border:1px solid #E2E8F0;box-shadow:0 1px 3px rgba(0,0,0,.05);overflow:hidden;margin-bottom:20px;">
+    <div style="background:#1A3C5E;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;">
+      <h3 style="color:#fff;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:1px;margin:0;">{{ group.folder }}</h3>
+      <span style="color:rgba(255,255,255,.5);font-size:12px;font-weight:500;">{{ group.files|length }} file{{ group.files|length|pluralize }}</span>
+    </div>
+    <div style="padding:16px;display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px;">
+      {% for file in group.files %}
+      <div style="border:1px solid #E2E8F0;border-radius:10px;overflow:hidden;background:#F8FAFC;transition:box-shadow .2s;"
+           onmouseover="this.style.boxShadow='0 4px 12px rgba(0,0,0,.1)';"
+           onmouseout="this.style.boxShadow='none';">
+        {% if file.is_image %}
+        <div style="height:120px;overflow:hidden;background:#E2E8F0;display:flex;align-items:center;justify-content:center;">
+          <img src="{{ MEDIA_URL }}{{ file.relative_path }}" alt="{{ file.name }}"
+               style="width:100%;height:100%;object-fit:cover;" loading="lazy">
+        </div>
+        {% else %}
+        <div style="height:120px;background:#E2E8F0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;">
+          <svg width="32" height="32" fill="none" viewBox="0 0 24 24">
+            <path stroke="#94A3B8" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                  d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+          </svg>
+          <span style="font-size:10px;color:#94A3B8;font-weight:600;text-transform:uppercase;">{{ file.ext }}</span>
+        </div>
+        {% endif %}
+        <div style="padding:10px 12px;">
+          <p style="font-size:11px;font-weight:600;color:#475569;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" title="{{ file.name }}">
+            {{ file.name }}
+          </p>
+          <p style="font-size:10px;color:#94A3B8;margin:3px 0 0;">{{ file.size }}</p>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+  {% empty %}
+  <div style="background:#fff;border-radius:14px;border:1px solid #E2E8F0;padding:60px 20px;text-align:center;">
+    <div style="width:64px;height:64px;border-radius:50%;background:#F1F5F9;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;">
+      <svg width="28" height="28" fill="none" viewBox="0 0 24 24">
+        <path stroke="#94A3B8" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"
+              d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+      </svg>
+    </div>
+    <p style="color:#94A3B8;font-size:15px;font-weight:500;margin:0;">No media files found.</p>
+    <p style="color:#CBD5E1;font-size:13px;margin:6px 0 0;">Upload files by adding books, articles, or an author photo.</p>
+  </div>
+  {% endfor %}
+
+</div>
+{% endblock %}

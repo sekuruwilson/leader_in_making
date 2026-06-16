@@ -1,0 +1,16 @@
+Hello,
+
+Here is your secure access link for "{{ book.title_en }}".
+
+CLICK TO ACCESS YOUR BOOK:
+{{ access_url }}
+
+This link is valid for 48 hours.
+After it expires, you can request a new one at any time by visiting:
+{{ request.build_absolute_uri }}books/access/
+
+If you did not request this link, you can safely ignore this email.
+
+With gratitude,
+{{ author_name }}
+Leader in the Making

@@ -1,0 +1,87 @@
+{% extends "admin/base_site.html" %}
+{% load i18n %}
+
+{% block title %}Send Campaign | Leader in the Making Admin{% endblock %}
+
+{% block content %}
+<div id="content-main" style="max-width:680px;">
+
+  <!-- Header -->
+  <div style="background:linear-gradient(135deg,#0F253B,#1A3C5E);border-radius:14px;padding:28px 32px;margin-bottom:24px;display:flex;align-items:center;gap:18px;">
+    <div style="width:52px;height:52px;background:rgba(201,136,42,.15);border:2px solid rgba(201,136,42,.4);border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+      <svg width="26" height="26" fill="none" viewBox="0 0 24 24">
+        <path stroke="#C9882A" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"
+              d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+      </svg>
+    </div>
+    <div>
+      <p style="color:rgba(255,255,255,.55);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;margin:0 0 4px;">Newsletter Campaign</p>
+      <h2 style="font-family:'Playfair Display',serif;color:#fff;font-size:22px;font-weight:700;margin:0;">Confirm & Send</h2>
+    </div>
+  </div>
+
+  <!-- Campaign Preview Card -->
+  <div style="background:#fff;border:1px solid #E2E8F0;border-radius:14px;overflow:hidden;margin-bottom:20px;box-shadow:0 1px 3px rgba(0,0,0,.05);">
+    <div style="background:#1A3C5E;padding:14px 20px;">
+      <h3 style="color:#fff;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:1px;margin:0;">Campaign Preview</h3>
+    </div>
+    <div style="padding:24px;">
+      <div style="margin-bottom:16px;">
+        <span style="font-size:11px;font-weight:700;color:#94A3B8;text-transform:uppercase;letter-spacing:.6px;">Subject (EN)</span>
+        <p style="font-size:16px;font-weight:700;color:#1A3C5E;margin:4px 0 0;">{{ campaign.subject_en }}</p>
+      </div>
+      {% if campaign.subject_fr %}
+      <div style="margin-bottom:16px;">
+        <span style="font-size:11px;font-weight:700;color:#94A3B8;text-transform:uppercase;letter-spacing:.6px;">Subject (FR)</span>
+        <p style="font-size:14px;font-weight:600;color:#475569;margin:4px 0 0;">{{ campaign.subject_fr }}</p>
+      </div>
+      {% endif %}
+      <hr style="border:none;border-top:1px solid #F1F5F9;margin:16px 0;">
+      <div>
+        <span style="font-size:11px;font-weight:700;color:#94A3B8;text-transform:uppercase;letter-spacing:.6px;">Body Preview</span>
+        <p style="font-size:13.5px;color:#475569;margin:8px 0 0;white-space:pre-line;line-height:1.7;">{{ campaign.body_en|truncatechars:400 }}</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Recipient Info -->
+  <div style="background:#fff;border:1px solid #E2E8F0;border-radius:14px;padding:20px 24px;margin-bottom:24px;display:flex;align-items:center;gap:16px;box-shadow:0 1px 3px rgba(0,0,0,.05);">
+    <div style="width:48px;height:48px;border-radius:12px;background:#EDE9FE;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+      <svg width="22" height="22" fill="none" viewBox="0 0 24 24">
+        <path stroke="#7C3AED" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"
+              d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/>
+      </svg>
+    </div>
+    <div>
+      <p style="font-size:13px;color:#64748B;margin:0 0 2px;">This campaign will be sent to</p>
+      <p style="font-size:26px;font-weight:800;color:#7C3AED;font-family:'Playfair Display',serif;margin:0;line-height:1;">{{ recipient_count }}</p>
+      <p style="font-size:12px;color:#94A3B8;margin:2px 0 0;">verified subscribers</p>
+    </div>
+  </div>
+
+  <!-- Warning -->
+  <div style="background:#FEF3C7;border:1px solid rgba(245,158,11,.3);border-radius:10px;padding:14px 18px;margin-bottom:24px;display:flex;align-items:flex-start;gap:12px;">
+    <svg width="18" height="18" fill="none" viewBox="0 0 24 24" style="flex-shrink:0;margin-top:2px;">
+      <path stroke="#D97706" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+            d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+    </svg>
+    <span style="font-size:13px;color:#78350F;font-weight:500;">This action cannot be undone. Emails will be sent immediately to all verified subscribers.</span>
+  </div>
+
+  <!-- Action Buttons -->
+  <form method="post">
+    {% csrf_token %}
+    <div style="display:flex;gap:12px;align-items:center;">
+      <button type="submit"
+        style="padding:12px 28px;background:linear-gradient(135deg,#1A3C5E,#255482);color:#fff;border:none;border-radius:8px;font-size:14px;font-weight:700;font-family:'Inter',sans-serif;cursor:pointer;letter-spacing:.3px;box-shadow:0 4px 15px rgba(26,60,94,.3);transition:all .2s;">
+        Send Campaign Now
+      </button>
+      <a href="{% url 'admin:newsletter_campaign_changelist' %}"
+        style="padding:12px 24px;background:#fff;color:#64748B;border:1px solid #E2E8F0;border-radius:8px;font-size:14px;font-weight:600;text-decoration:none;transition:all .2s;">
+        Cancel
+      </a>
+    </div>
+  </form>
+
+</div>
+{% endblock %}

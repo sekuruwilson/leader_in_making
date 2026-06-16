@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% translate "Access" %}: {{ book.title }} | {{ site_settings.author_name }}{% endblock %}
+
+{% block content %}
+<section class="min-h-[70vh] py-20 bg-cream">
+    <div class="max-w-2xl mx-auto px-4 sm:px-6">
+
+        <div class="bg-white rounded-2xl shadow-xl border border-slate-100 overflow-hidden">
+
+            <!-- Header -->
+            <div class="bg-gradient-to-br from-navy to-navy-dark px-10 py-8 text-white">
+                <span class="text-xs font-bold text-gold uppercase tracking-widest">{% translate "Verified Purchase" %}</span>
+                <h1 class="font-serif text-2xl sm:text-3xl font-bold mt-2 leading-tight">{{ book.title }}</h1>
+                {% if book.subtitle %}
+                <p class="text-slate-300 italic mt-1 font-light">{{ book.subtitle }}</p>
+                {% endif %}
+                <p class="text-slate-400 text-sm mt-3 font-light">
+                    {% translate "by" %} {{ site_settings.author_name }}
+                </p>
+            </div>
+
+            <!-- Content -->
+            <div class="px-10 py-8 space-y-8">
+
+                {% if no_file %}
+                <!-- No file uploaded yet -->
+                <div class="flex items-start gap-4 p-5 bg-amber-50 border border-amber-200 rounded-xl">
+                    <svg class="w-6 h-6 text-amber-500 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                    </svg>
+                    <div>
+                        <p class="font-bold text-amber-800 text-sm">{% translate "File not yet available" %}</p>
+                        <p class="text-amber-700 text-sm font-light mt-1">
+                            {% translate "The digital file for this book hasn't been uploaded yet. Please contact us and we'll send it to you directly." %}
+                        </p>
+                        <a href="{% url 'core:contact' %}" class="inline-flex items-center gap-1.5 mt-3 text-sm font-bold text-amber-800 hover:text-amber-900">
+                            {% translate "Contact Support" %}
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                        </a>
+                    </div>
+                </div>
+
+                {% else %}
+                <!-- Download ready -->
+                <div class="text-center space-y-4">
+                    <div class="w-16 h-16 bg-emerald-50 rounded-full flex items-center justify-center mx-auto">
+                        <svg class="w-8 h-8 text-emerald-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                    </div>
+                    <h2 class="font-serif text-xl font-bold text-navy">{% translate "Your book is ready!" %}</h2>
+                    <p class="text-slate-500 font-light text-sm">
+                        {% translate "Click below to download your PDF. This link will expire in 48 hours, but you can always request a new one." %}
+                    </p>
+                </div>
+
+                <a href="{% url 'books:book_download' token %}"
+                   class="flex items-center justify-center gap-3 w-full py-4 bg-gold hover:bg-gold-light text-navy-dark font-bold rounded-xl transition-colors shadow-lg shadow-gold/20 text-lg">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+                    </svg>
+                    {% translate "Download" %} {{ book.title }}
+                </a>
+
+                {% if book.whatsapp_link %}
+                <div class="text-center">
+                    <p class="text-slate-400 text-xs font-light">{% translate "Having trouble? Contact via WhatsApp" %}</p>
+                    <a href="{{ book.whatsapp_link }}" target="_blank" rel="noopener" class="text-emerald-600 hover:text-emerald-700 text-sm font-bold transition-colors">
+                        {% translate "Chat on WhatsApp" %}
+                    </a>
+                </div>
+                {% endif %}
+                {% endif %}
+
+                <div class="border-t border-slate-100 pt-6 flex flex-col sm:flex-row justify-between gap-3 text-sm">
+                    <a href="{% url 'books:bookstore' %}" class="text-slate-400 hover:text-navy font-semibold transition-colors flex items-center gap-1.5">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+                        {% translate "Back to Bookstore" %}
+                    </a>
+                    <a href="{% url 'books:request_access' %}" class="text-gold hover:text-gold-dark font-semibold transition-colors">
+                        {% translate "Need a new link?" %}
+                    </a>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Link expiry notice -->
+        <p class="text-center text-slate-400 text-xs font-light mt-6">
+            {% translate "This page is secured with a private link. Do not share the URL." %}
+        </p>
+    </div>
+</section>
+{% endblock %}

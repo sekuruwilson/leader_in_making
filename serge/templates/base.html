@@ -1,0 +1,283 @@
+{% load i18n %}
+<!DOCTYPE html>
+{% get_current_language as LANGUAGE_CODE %}
+<html lang="{{ LANGUAGE_CODE }}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}{{ site_settings.author_name }} | {% translate "Leader in the Making" %}{% endblock %}</title>
+    <meta name="description" content="{% block meta_description %}{% translate "Awaken the leader that lies within you. Brand and books by Serges Niyondiko." %}{% endblock %}">
+    
+    <!-- Google Fonts: Playfair Display & Source Sans 3 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Source+Sans+3:ital,wght@0,200..900;1,200..900&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: {
+                            DEFAULT: '#1A3C5E',
+                            dark: '#0F253b',
+                            light: '#285480',
+                            100: '#e8eef3',
+                        },
+                        gold: {
+                            DEFAULT: '#C9882A',
+                            light: '#e39b34',
+                            dark: '#ac721f',
+                            100: '#faf3e9',
+                        },
+                        cream: {
+                            DEFAULT: '#FDF6EC',
+                            dark: '#f6ebd9',
+                        },
+                        lightblue: {
+                            DEFAULT: '#EAF1F8',
+                            dark: '#d4e3f1',
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['Playfair Display', 'Georgia', 'serif'],
+                        sans: ['"Source Sans 3"', 'Helvetica', 'Arial', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- HTMX CDN -->
+    <script src="https://unpkg.com/htmx.org@1.9.10" integrity="sha384-D1Kt99CQMDuVetoL1lrYwg5t+9QdHe7NLX/SoJYkXDFfX37iInKRy5xLSi8nO7UC" crossorigin="anonymous"></script>
+
+    <!-- Custom base styles -->
+    <style>
+        .font-serif {
+            font-family: 'Playfair Display', Georgia, serif;
+        }
+        .font-sans {
+            font-family: 'Source Sans 3', sans-serif;
+        }
+        /* Smooth transitions */
+        .transition-all {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+    </style>
+    {% block extra_head %}{% endblock %}
+</head>
+<body class="font-sans bg-cream-dark/20 text-slate-800 min-h-screen flex flex-col selection:bg-gold/30 selection:text-navy-dark">
+    
+    <!-- Navigation Bar -->
+    <header class="bg-white border-b border-navy/10 sticky top-0 z-50 backdrop-blur-md bg-white/95">
+        <div class="max-width-container max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo / Platform Title -->
+                <div class="flex-shrink-0 flex flex-col">
+                    <a href="{% url 'core:home' %}" class="group">
+                        <span class="font-serif text-xl sm:text-2xl font-bold tracking-wider text-navy group-hover:text-gold transition-colors duration-300">
+                            LEADER <span class="font-sans font-light text-slate-400">IN THE MAKING</span>
+                        </span>
+                        <p class="text-[10px] uppercase tracking-[0.2em] text-gold font-semibold -mt-1 group-hover:text-navy transition-colors duration-300">
+                            {{ site_settings.author_name }}
+                        </p>
+                    </a>
+                </div>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden md:flex space-x-8 items-center">
+                    <a href="{% url 'core:home' %}" class="text-navy hover:text-gold font-semibold tracking-wide transition-colors duration-200">
+                        {% translate "Home" %}
+                    </a>
+                    <a href="{% url 'books:bookstore' %}" class="text-navy hover:text-gold font-semibold tracking-wide transition-colors duration-200">
+                        {% translate "Bookstore" %}
+                    </a>
+                    <a href="{% url 'articles:article_list' %}" class="text-navy hover:text-gold font-semibold tracking-wide transition-colors duration-200">
+                        {% translate "Articles" %}
+                    </a>
+                    <a href="{% url 'core:about' %}" class="text-navy hover:text-gold font-semibold tracking-wide transition-colors duration-200">
+                        {% translate "About" %}
+                    </a>
+                    <a href="{% url 'core:services' %}" class="text-navy hover:text-gold font-semibold tracking-wide transition-colors duration-200">
+                        {% translate "Services" %}
+                    </a>
+                    <a href="{% url 'core:contact' %}" class="text-navy hover:text-gold font-semibold tracking-wide transition-colors duration-200">
+                        {% translate "Contact" %}
+                    </a>
+
+                    <span class="w-px h-6 bg-slate-200 block"></span>
+
+                    <!-- Language Switcher Toggle -->
+                    <form action="{% url 'set_language' %}" method="post" class="inline-flex items-center">
+                        {% csrf_token %}
+                        <input name="next" type="hidden" value="{{ request.get_full_path }}">
+                        {% if LANGUAGE_CODE == 'en' %}
+                            <button type="submit" name="language" value="fr" class="px-2.5 py-1 text-xs font-bold border border-navy/20 rounded-md text-navy hover:bg-navy hover:text-white transition-all">
+                                FR
+                            </button>
+                        {% else %}
+                            <button type="submit" name="language" value="en" class="px-2.5 py-1 text-xs font-bold border border-navy/20 rounded-md text-navy hover:bg-navy hover:text-white transition-all">
+                                EN
+                            </button>
+                        {% endif %}
+                    </form>
+                </nav>
+
+                <!-- Mobile Menu Button -->
+                <div class="flex items-center md:hidden gap-4">
+                    <!-- Language switcher for mobile -->
+                    <form action="{% url 'set_language' %}" method="post" class="inline">
+                        {% csrf_token %}
+                        <input name="next" type="hidden" value="{{ request.get_full_path }}">
+                        {% if LANGUAGE_CODE == 'en' %}
+                            <button type="submit" name="language" value="fr" class="px-2 py-0.5 text-xs font-bold border border-navy/20 rounded text-navy">
+                                FR
+                            </button>
+                        {% else %}
+                            <button type="submit" name="language" value="en" class="px-2 py-0.5 text-xs font-bold border border-navy/20 rounded text-navy">
+                                EN
+                            </button>
+                        {% endif %}
+                    </form>
+                    
+                    <button id="mobile-menu-button" type="button" class="text-navy hover:text-gold focus:outline-none" aria-label="Toggle Menu">
+                        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-navy/10 px-4 pt-2 pb-4 space-y-2">
+            <a href="{% url 'core:home' %}" class="block px-3 py-2 rounded-md text-base font-semibold text-navy hover:bg-navy/5 hover:text-gold transition-colors">
+                {% translate "Home" %}
+            </a>
+            <a href="{% url 'books:bookstore' %}" class="block px-3 py-2 rounded-md text-base font-semibold text-navy hover:bg-navy/5 hover:text-gold transition-colors">
+                {% translate "Bookstore" %}
+            </a>
+            <a href="{% url 'articles:article_list' %}" class="block px-3 py-2 rounded-md text-base font-semibold text-navy hover:bg-navy/5 hover:text-gold transition-colors">
+                {% translate "Articles" %}
+            </a>
+            <a href="{% url 'core:about' %}" class="block px-3 py-2 rounded-md text-base font-semibold text-navy hover:bg-navy/5 hover:text-gold transition-colors">
+                {% translate "About" %}
+            </a>
+            <a href="{% url 'core:services' %}" class="block px-3 py-2 rounded-md text-base font-semibold text-navy hover:bg-navy/5 hover:text-gold transition-colors">
+                {% translate "Services" %}
+            </a>
+            <a href="{% url 'core:contact' %}" class="block px-3 py-2 rounded-md text-base font-semibold text-navy hover:bg-navy/5 hover:text-gold transition-colors">
+                {% translate "Contact" %}
+            </a>
+        </div>
+    </header>
+
+    <!-- Success/Error Message System (Toast) -->
+    {% if messages %}
+    <div class="fixed top-24 right-4 z-50 max-w-sm space-y-2 pointer-events-auto">
+        {% for message in messages %}
+        <div class="p-4 rounded-lg shadow-lg border flex items-center justify-between gap-3 animate-fade-in-down {% if message.tags == 'success' %}bg-emerald-50 border-emerald-200 text-emerald-800{% else %}bg-rose-50 border-rose-200 text-rose-800{% endif %}" id="msg-{{ forloop.counter }}">
+            <div class="flex items-center gap-2">
+                {% if message.tags == 'success' %}
+                <svg class="w-5 h-5 text-emerald-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                {% else %}
+                <svg class="w-5 h-5 text-rose-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                {% endif %}
+                <span class="text-sm font-medium">{{ message }}</span>
+            </div>
+            <button onclick="document.getElementById('msg-{{ forloop.counter }}').remove()" class="text-slate-400 hover:text-slate-600">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </button>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <!-- Main Content Area -->
+    <main class="flex-grow">
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-navy-dark text-white border-t-2 border-gold pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-4 gap-12">
+            <!-- Brand & Slogan -->
+            <div class="md:col-span-2 space-y-4">
+                <span class="font-serif text-2xl font-bold tracking-wider text-gold-light">
+                    LEADER <span class="font-sans font-light text-slate-300">IN THE MAKING</span>
+                </span>
+                <p class="text-slate-400 text-sm max-w-sm font-sans tracking-wide">
+                    {% translate "Awaken the leader that lies within you" %} — {% translate "a bilingual bookstore and leadership development platform." %}
+                </p>
+                <div class="flex space-x-4 pt-2">
+                    {% if site_settings.social_facebook %}
+                    <a href="{{ site_settings.social_facebook }}" target="_blank" rel="noopener" class="text-slate-400 hover:text-gold transition-colors" aria-label="Facebook">
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M9 8H7v3h2v9h4v-9h3.6l.4-3H13V6c0-.5.5-1 1-1h3V1H14c-2.8 0-5 2.2-5 5v2z"/></svg>
+                    </a>
+                    {% endif %}
+                    {% if site_settings.social_instagram %}
+                    <a href="{{ site_settings.social_instagram }}" target="_blank" rel="noopener" class="text-slate-400 hover:text-gold transition-colors" aria-label="Instagram">
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.051.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+                    </a>
+                    {% endif %}
+                    {% if site_settings.social_linkedin %}
+                    <a href="{{ site_settings.social_linkedin }}" target="_blank" rel="noopener" class="text-slate-400 hover:text-gold transition-colors" aria-label="LinkedIn">
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.779-1.75-1.75s.784-1.75 1.75-1.75 1.75.779 1.75 1.75-.784 1.75-1.75 1.75zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+                    </a>
+                    {% endif %}
+                </div>
+            </div>
+            
+            <!-- Quick Links -->
+            <div>
+                <h3 class="text-gold font-semibold uppercase tracking-wider text-sm mb-4">{% translate "Explore" %}</h3>
+                <ul class="space-y-2.5 text-sm text-slate-400">
+                    <li><a href="{% url 'core:home' %}" class="hover:text-white transition-colors">{% translate "Home" %}</a></li>
+                    <li><a href="{% url 'books:bookstore' %}" class="hover:text-white transition-colors">{% translate "Bookstore" %}</a></li>
+                    <li><a href="{% url 'articles:article_list' %}" class="hover:text-white transition-colors">{% translate "Articles & Insights" %}</a></li>
+                    <li><a href="{% url 'core:about' %}" class="hover:text-white transition-colors">{% translate "About the Author" %}</a></li>
+                    <li><a href="{% url 'core:services' %}" class="hover:text-white transition-colors">{% translate "Services" %}</a></li>
+                    <li><a href="{% url 'core:contact' %}" class="hover:text-white transition-colors">{% translate "Contact & Bookings" %}</a></li>
+                </ul>
+            </div>
+
+            <!-- Contacts -->
+            <div>
+                <h3 class="text-gold font-semibold uppercase tracking-wider text-sm mb-4">{% translate "Contact" %}</h3>
+                <ul class="space-y-2.5 text-sm text-slate-400">
+                    <li>
+                        <span class="block text-slate-500 text-xs">{% translate "Get in Touch" %}</span>
+                        <a href="{% url 'core:contact' %}" class="hover:text-white transition-colors">{% translate "Send a Message" %}</a>
+                    </li>
+                    {% if site_settings.global_whatsapp_link %}
+                    <li>
+                        <span class="block text-slate-500 text-xs">{% translate "WhatsApp" %}</span>
+                        <a href="{{ site_settings.global_whatsapp_link }}" target="_blank" rel="noopener" class="hover:text-white transition-colors">{% translate "Chat with Serges" %}</a>
+                    </li>
+                    {% endif %}
+                    <li>
+                        <span class="block text-slate-500 text-xs">{% translate "Languages" %}</span>
+                        <span>{% translate "English & French" %}</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-12 pt-8 border-t border-slate-800 text-center text-xs text-slate-500 flex flex-col sm:flex-row justify-between gap-4">
+            <p>&copy; {% now "Y" %} {{ site_settings.author_name }}. {% translate "All rights reserved." %}</p>
+            <p>{% translate "Designed with excellence." %}</p>
+        </div>
+    </footer>
+
+    <!-- Mobile menu toggle script -->
+    <script>
+        const btn = document.getElementById('mobile-menu-button');
+        const menu = document.getElementById('mobile-menu');
+
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+        });
+    </script>
+</body>
+</html>

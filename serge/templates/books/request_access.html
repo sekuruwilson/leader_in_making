@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% translate "Access My Book" %} | {{ site_settings.author_name }}{% endblock %}
+
+{% block content %}
+<section class="min-h-[70vh] flex items-center py-20 bg-cream">
+    <div class="max-w-lg mx-auto w-full px-4 sm:px-6">
+
+        {% if sent %}
+        <!-- Success state -->
+        <div class="bg-white rounded-2xl shadow-xl p-10 text-center space-y-6 border border-slate-100">
+            <div class="w-16 h-16 bg-emerald-50 rounded-full flex items-center justify-center mx-auto">
+                <svg class="w-8 h-8 text-emerald-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                </svg>
+            </div>
+            <h1 class="font-serif text-2xl font-bold text-navy">{% translate "Check your email" %}</h1>
+            <p class="text-slate-500 font-light leading-relaxed">
+                {% blocktranslate with email=email %}
+                If <strong>{{ email }}</strong> is registered with a purchase, you will receive a secure access link within a few minutes.
+                {% endblocktranslate %}
+            </p>
+            <p class="text-sm text-slate-400 font-light">
+                {% translate "The link is valid for 48 hours. Check your spam folder if you don't see it." %}
+            </p>
+            <div class="pt-2 flex flex-col sm:flex-row gap-3 justify-center">
+                <a href="{% url 'books:request_access' %}" class="px-5 py-2.5 border border-navy/20 text-navy font-bold rounded-lg hover:border-gold hover:text-gold transition-colors text-sm">
+                    {% translate "Try another email" %}
+                </a>
+                <a href="{% url 'core:contact' %}" class="px-5 py-2.5 bg-navy text-white font-bold rounded-lg hover:bg-navy-dark transition-colors text-sm">
+                    {% translate "Contact Support" %}
+                </a>
+            </div>
+        </div>
+
+        {% else %}
+        <!-- Request form -->
+        <div class="bg-white rounded-2xl shadow-xl border border-slate-100 overflow-hidden">
+            <div class="bg-navy px-10 py-8 text-white text-center space-y-2">
+                <div class="w-12 h-12 bg-gold/20 rounded-xl flex items-center justify-center mx-auto mb-4">
+                    <svg class="w-6 h-6 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                    </svg>
+                </div>
+                <h1 class="font-serif text-2xl font-bold">{% translate "Already purchased?" %}</h1>
+                <p class="text-slate-300 font-light text-sm">
+                    {% translate "Enter your email and we'll send you a secure link to access your book." %}
+                </p>
+            </div>
+
+            <div class="px-10 py-8 space-y-6">
+                {% if error %}
+                <div class="flex items-center gap-3 p-4 bg-rose-50 border border-rose-200 rounded-lg text-rose-700 text-sm">
+                    <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                    {{ error }}
+                </div>
+                {% endif %}
+
+                <form method="post" class="space-y-5">
+                    {% csrf_token %}
+                    <div>
+                        <label for="email" class="block text-sm font-bold text-navy mb-2">{% translate "Email address used at purchase" %}</label>
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            required
+                            autofocus
+                            placeholder="you@example.com"
+                            class="w-full px-4 py-3 border border-slate-200 rounded-lg text-slate-700 focus:outline-none focus:ring-2 focus:ring-gold/40 focus:border-gold transition-colors"
+                        >
+                    </div>
+                    <button type="submit" class="w-full py-3.5 bg-gold hover:bg-gold-light text-navy-dark font-bold rounded-lg transition-colors shadow-md shadow-gold/20">
+                        {% translate "Send Me My Access Link" %}
+                    </button>
+                </form>
+
+                <div class="border-t border-slate-100 pt-5 space-y-3 text-center text-sm text-slate-500 font-light">
+                    <p>{% translate "Haven't purchased yet?" %}
+                        <a href="{% url 'books:bookstore' %}" class="text-navy font-bold hover:text-gold transition-colors">{% translate "Visit the Bookstore" %}</a>
+                    </p>
+                    <p>{% translate "Need help?" %}
+                        <a href="{% url 'core:contact' %}" class="text-navy font-bold hover:text-gold transition-colors">{% translate "Contact us" %}</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+
+    </div>
+</section>
+{% endblock %}

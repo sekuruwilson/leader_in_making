@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% translate "Bookstore" %} | {{ site_settings.author_name }}{% endblock %}
+
+{% block content %}
+<!-- Header -->
+<section class="bg-navy text-white py-16 relative overflow-hidden">
+    <div class="absolute inset-0 opacity-5 bg-[radial-gradient(#C9882A_1px,transparent_1px)] [background-size:24px_24px]"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-4 relative z-10">
+        <h1 class="font-serif text-4xl sm:text-5xl font-bold">{% translate "The Bookstore" %}</h1>
+        <p class="text-slate-300 font-light max-w-xl mx-auto leading-relaxed">
+            {% translate "Explore my published works on leadership, personal development, and character building." %}
+        </p>
+    </div>
+</section>
+
+<!-- Bookstore Grid -->
+<section class="py-20 bg-cream/30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {% if books %}
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {% for book in books %}
+            <div class="bg-white rounded-2xl shadow-md overflow-hidden border border-slate-100 flex flex-col justify-between hover:shadow-xl transition-all duration-300 group">
+                <div>
+                    <!-- Book cover container -->
+                    <a href="{% url 'books:book_detail' book.slug %}" class="block h-80 overflow-hidden bg-slate-100 relative">
+                        {% if book.cover_image %}
+                        <img src="{{ book.cover_image.url }}" alt="{{ book.title }}" class="w-full h-full object-cover group-hover:scale-103 transition-transform duration-500">
+                        {% else %}
+                        <div class="w-full h-full bg-gradient-to-br from-navy to-navy-dark flex flex-col justify-center items-center text-white p-6 text-center border-r-4 border-gold">
+                            <span class="font-serif text-xl font-bold">{{ book.title }}</span>
+                            <span class="text-xs text-gold font-bold uppercase mt-2">{{ site_settings.author_name }}</span>
+                        </div>
+                        {% endif %}
+                        
+                        <!-- Featured Badge -->
+                        {% if book.is_featured %}
+                        <span class="absolute top-4 left-4 px-2.5 py-1 bg-gold text-navy-dark text-[10px] font-bold uppercase tracking-wider rounded-md">
+                            {% translate "Featured" %}
+                        </span>
+                        {% endif %}
+                    </a>
+                    
+                    <div class="p-6 space-y-3">
+                        <h2 class="font-serif text-xl font-bold text-navy group-hover:text-gold transition-colors">
+                            <a href="{% url 'books:book_detail' book.slug %}">{{ book.title }}</a>
+                        </h2>
+                        {% if book.subtitle %}
+                        <p class="text-slate-400 font-serif italic text-xs leading-relaxed">{{ book.subtitle }}</p>
+                        {% endif %}
+                        <p class="text-slate-600 text-sm font-light line-clamp-3 leading-relaxed">
+                            {{ book.description }}
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="p-6 pt-0 flex items-center justify-between border-t border-slate-50 mt-4">
+                    <div>
+                        <span class="block text-slate-400 text-[10px] uppercase tracking-wider font-semibold">{% translate "Price" %}</span>
+                        <span class="text-xl font-bold text-navy font-serif">${{ book.price }} USD</span>
+                    </div>
+                    <div class="flex gap-2">
+                        <a href="{% url 'books:book_detail' book.slug %}" class="px-4 py-2 border border-slate-200 hover:border-gold hover:text-gold text-navy font-bold rounded-lg transition-colors text-xs">
+                            {% translate "Details" %}
+                        </a>
+                        <a href="{{ book.whatsapp_link }}" target="_blank" rel="noopener" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-lg transition-colors text-xs flex items-center gap-1.5 shadow-md shadow-emerald-600/10">
+                            {% translate "Buy" %}
+                        </a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="text-center py-16 space-y-4 bg-white rounded-2xl border border-slate-100 shadow-sm max-w-md mx-auto">
+            <svg class="w-16 h-16 text-slate-300 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
+            <h2 class="font-serif text-2xl font-bold text-navy">{% translate "No Books Available" %}</h2>
+            <p class="text-slate-500 font-light text-sm">{% translate "We are currently updating our bookstore. Please check back later." %}</p>
+        </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

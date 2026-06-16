@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% translate "Link Expired" %} | {{ site_settings.author_name }}{% endblock %}
+
+{% block content %}
+<section class="min-h-[70vh] flex items-center py-20 bg-cream">
+    <div class="max-w-lg mx-auto w-full px-4 sm:px-6 text-center space-y-6">
+        <div class="w-16 h-16 bg-amber-50 rounded-full flex items-center justify-center mx-auto">
+            <svg class="w-8 h-8 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+        </div>
+        <h1 class="font-serif text-2xl font-bold text-navy">{% translate "This link has expired" %}</h1>
+        <p class="text-slate-500 font-light leading-relaxed">
+            {% translate "Access links are valid for 48 hours. Request a new one below — it's instant and free, no account needed." %}
+        </p>
+        <a href="{% url 'books:request_access' %}{% if email %}?email={{ email }}{% endif %}" class="inline-block px-8 py-3.5 bg-gold hover:bg-gold-light text-navy-dark font-bold rounded-lg transition-colors shadow-md shadow-gold/20">
+            {% translate "Get a New Access Link" %}
+        </a>
+        <p class="text-slate-400 text-sm font-light">
+            {% translate "Problems?" %}
+            <a href="{% url 'core:contact' %}" class="text-navy font-bold hover:text-gold transition-colors">{% translate "Contact us" %}</a>
+        </p>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% translate "Articles & Insights" %} | {{ site_settings.author_name }}{% endblock %}
+
+{% block content %}
+<!-- Header -->
+<section class="bg-navy text-white py-16 relative overflow-hidden">
+    <div class="absolute inset-0 opacity-5 bg-[radial-gradient(#C9882A_1px,transparent_1px)] [background-size:24px_24px]"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-4 relative z-10">
+        <h1 class="font-serif text-4xl sm:text-5xl font-bold">{% translate "Leadership Insights" %}</h1>
+        <p class="text-slate-300 font-light max-w-xl mx-auto leading-relaxed">
+            {% translate "Articles, lessons, and ideas on self-leadership, discipline, and building real influence." %}
+        </p>
+    </div>
+</section>
+
+<!-- Articles Grid -->
+<section class="py-20 bg-cream/30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {% if articles %}
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {% for article in articles %}
+            <article class="bg-white rounded-2xl shadow-md overflow-hidden border border-slate-100 flex flex-col justify-between hover:shadow-xl transition-all duration-300 group">
+                <div>
+                    <!-- Article Image -->
+                    <a href="{% url 'articles:article_detail' article.slug %}" class="block h-48 overflow-hidden bg-slate-100 relative">
+                        {% if article.featured_image %}
+                        <img src="{{ article.featured_image.url }}" alt="{{ article.title }}" class="w-full h-full object-cover group-hover:scale-103 transition-transform duration-500">
+                        {% else %}
+                        <div class="w-full h-full bg-gradient-to-br from-lightblue to-navy/15 flex items-center justify-center text-navy/40">
+                            <svg class="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 4a2 2 0 00-2-2m2 2a2 2 0 002-2V8a2 2 0 00-2-2h-2"></path></svg>
+                        </div>
+                        {% endif %}
+                    </a>
+                    
+                    <div class="p-6 space-y-3">
+                        <span class="text-[10px] font-bold text-gold uppercase tracking-widest block">{{ article.published_date|date:"F d, Y" }}</span>
+                        <h2 class="font-serif text-xl font-bold text-navy group-hover:text-gold transition-colors leading-snug">
+                            <a href="{% url 'articles:article_detail' article.slug %}">{{ article.title }}</a>
+                        </h2>
+                        <p class="text-slate-600 text-sm font-light line-clamp-3 leading-relaxed">
+                            {{ article.excerpt }}
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="p-6 pt-0 mt-4">
+                    <a href="{% url 'articles:article_detail' article.slug %}" class="inline-flex items-center text-navy group-hover:text-gold text-sm font-bold gap-1.5 transition-colors">
+                        {% translate "Read Article" %}
+                        <svg class="w-3.5 h-3.5 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                    </a>
+                </div>
+            </article>
+            {% endfor %}
+        </div>
+        
+        <!-- Pagination -->
+        {% if is_paginated %}
+        <nav class="flex items-center justify-center space-x-2 mt-16" aria-label="Pagination">
+            {% if page_obj.has_previous %}
+            <a href="?page={{ page_obj.previous_page_number }}" class="p-2.5 rounded-lg border border-slate-200 hover:border-gold text-navy hover:text-gold transition-colors" aria-label="Previous Page">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+            </a>
+            {% endif %}
+            
+            <span class="text-sm font-semibold text-slate-500 px-4">
+                {% blocktranslate with current=page_obj.number total=page_obj.paginator.num_pages %}Page {{ current }} of {{ total }}{% endblocktranslate %}
+            </span>
+            
+            {% if page_obj.has_next %}
+            <a href="?page={{ page_obj.next_page_number }}" class="p-2.5 rounded-lg border border-slate-200 hover:border-gold text-navy hover:text-gold transition-colors" aria-label="Next Page">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+            </a>
+            {% endif %}
+        </nav>
+        {% endif %}
+        
+        {% else %}
+        <div class="text-center py-16 space-y-4 bg-white rounded-2xl border border-slate-100 shadow-sm max-w-md mx-auto">
+            <svg class="w-16 h-16 text-slate-300 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 4a2 2 0 00-2-2m2 2a2 2 0 002-2V8a2 2 0 00-2-2h-2"></path></svg>
+            <h2 class="font-serif text-2xl font-bold text-navy">{% translate "No Articles Yet" %}</h2>
+            <p class="text-slate-500 font-light text-sm">{% translate "Serges is writing new lessons on leadership. Subscribe to be notified when the next post goes live." %}</p>
+        </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

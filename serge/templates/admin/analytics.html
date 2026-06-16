@@ -1,0 +1,268 @@
+{% extends "admin/base_site.html" %}
+{% load i18n %}
+
+{% block title %}Analytics | Leader in the Making Admin{% endblock %}
+
+{% block extrahead %}
+{{ block.super }}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<style>
+  .an-header { background:linear-gradient(135deg,#0F253B,#1A3C5E,#255482);border-radius:14px;padding:28px 32px;margin-bottom:24px;display:flex;align-items:center;gap:18px; }
+  .an-kpi-grid { display:grid;grid-template-columns:repeat(6,1fr);gap:14px;margin-bottom:24px; }
+  .an-kpi { background:#fff;border-radius:12px;padding:18px 20px;border:1px solid #E2E8F0;box-shadow:0 1px 3px rgba(0,0,0,.05); }
+  .an-kpi-label { font-size:10px;font-weight:700;color:#94A3B8;text-transform:uppercase;letter-spacing:.7px;display:block;margin-bottom:6px; }
+  .an-kpi-value { font-size:32px;font-weight:800;font-family:'Playfair Display',serif;line-height:1;margin:0 0 2px; }
+  .an-kpi-sub { font-size:11px;color:#94A3B8; }
+  .an-card { background:#fff;border-radius:14px;border:1px solid #E2E8F0;box-shadow:0 1px 3px rgba(0,0,0,.05);overflow:hidden; }
+  .an-card-head { background:#1A3C5E;padding:13px 20px;display:flex;align-items:center;justify-content:space-between; }
+  .an-card-head h3 { color:#fff;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;margin:0; }
+  .an-toggle { display:flex;gap:4px; }
+  .an-toggle button { padding:4px 10px;font-size:10px;font-weight:700;border-radius:6px;border:1px solid rgba(255,255,255,.25);background:transparent;color:rgba(255,255,255,.6);cursor:pointer;transition:all .15s; }
+  .an-toggle button.active { background:rgba(255,255,255,.15);color:#fff;border-color:rgba(255,255,255,.5); }
+  .an-page-row { display:flex;align-items:center;justify-content:space-between;padding:10px 16px;border-bottom:1px solid #F8FAFC; }
+  .an-page-row:last-child { border-bottom:none; }
+  .an-dot { width:7px;height:7px;border-radius:50%;background:#C9882A;flex-shrink:0; }
+  .an-page-path { font-size:12px;color:#334155;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:200px; }
+  .an-page-count { font-size:12px;font-weight:700;color:#1A3C5E;flex-shrink:0; }
+  .an-bar-bg { height:4px;background:#F1F5F9;border-radius:4px;margin-top:5px; }
+  .an-bar-fill { height:4px;background:#C9882A;border-radius:4px; }
+  @media(max-width:1100px){ .an-kpi-grid{grid-template-columns:repeat(3,1fr);} }
+  @media(max-width:700px){ .an-kpi-grid{grid-template-columns:repeat(2,1fr);} }
+</style>
+{% endblock %}
+
+{% block content %}
+<div id="content-main">
+
+  <!-- Header -->
+  <div class="an-header">
+    <div style="width:52px;height:52px;background:rgba(201,136,42,.15);border:2px solid rgba(201,136,42,.4);border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+      <svg width="26" height="26" fill="none" viewBox="0 0 24 24">
+        <path stroke="#C9882A" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"
+              d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+      </svg>
+    </div>
+    <div>
+      <p style="color:rgba(255,255,255,.5);font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1px;margin:0 0 4px;">Site Analytics</p>
+      <h2 style="font-family:'Playfair Display',serif;color:#fff;font-size:24px;font-weight:700;margin:0;">Traffic Overview</h2>
+    </div>
+  </div>
+
+  <!-- KPI Row -->
+  <div class="an-kpi-grid">
+    <div class="an-kpi">
+      <span class="an-kpi-label">Total Views</span>
+      <p class="an-kpi-value" style="color:#1A3C5E;">{{ total_views }}</p>
+      <span class="an-kpi-sub">All time</span>
+    </div>
+    <div class="an-kpi">
+      <span class="an-kpi-label">Last 7 Days</span>
+      <p class="an-kpi-value" style="color:#059669;">{{ views_7d }}</p>
+      <span class="an-kpi-sub">Page views</span>
+    </div>
+    <div class="an-kpi">
+      <span class="an-kpi-label">Today</span>
+      <p class="an-kpi-value" style="color:#C9882A;">{{ views_today }}</p>
+      <span class="an-kpi-sub">Page views</span>
+    </div>
+    <div class="an-kpi">
+      <span class="an-kpi-label">Unique Pages</span>
+      <p class="an-kpi-value" style="color:#7C3AED;">{{ unique_pages }}</p>
+      <span class="an-kpi-sub">Tracked paths</span>
+    </div>
+    <div class="an-kpi">
+      <span class="an-kpi-label">Total Orders</span>
+      <p class="an-kpi-value" style="color:#0EA5E9;">{{ total_orders }}</p>
+      <span class="an-kpi-sub">All time</span>
+    </div>
+    <div class="an-kpi">
+      <span class="an-kpi-label">Orders (7d)</span>
+      <p class="an-kpi-value" style="color:#F43F5E;">{{ orders_7d }}</p>
+      <span class="an-kpi-sub">This week</span>
+    </div>
+  </div>
+
+  <!-- Main Chart + Top Pages -->
+  <div style="display:grid;grid-template-columns:1.7fr 1fr;gap:20px;margin-bottom:20px;">
+
+    <!-- Traffic + Orders Chart -->
+    <div class="an-card">
+      <div class="an-card-head">
+        <h3 id="chart-title">Daily Views — Last 14 Days</h3>
+        <div class="an-toggle">
+          <button id="btn14" class="active" onclick="setRange(14)">14d</button>
+          <button id="btn30" onclick="setRange(30)">30d</button>
+        </div>
+      </div>
+      <div style="padding:20px;">
+        <canvas id="viewsChart" height="150"></canvas>
+      </div>
+    </div>
+
+    <!-- Top Pages with mini bar -->
+    <div class="an-card">
+      <div class="an-card-head"><h3>Top Pages</h3></div>
+      <div style="padding:4px 0;">
+        {% if top_pages %}
+          {% with top_pages|first as first_page %}
+          {% for page in top_pages %}
+          <div class="an-page-row">
+            <div style="display:flex;align-items:center;gap:10px;min-width:0;flex:1;">
+              <div class="an-dot"></div>
+              <div style="min-width:0;">
+                <span class="an-page-path">{{ page.path }}</span>
+                <div class="an-bar-bg">
+                  <div class="an-bar-fill" style="width:{% widthratio page.count first_page.count 100 %}%"></div>
+                </div>
+              </div>
+            </div>
+            <span class="an-page-count" style="margin-left:12px;">{{ page.count }}</span>
+          </div>
+          {% endfor %}
+          {% endwith %}
+        {% else %}
+          <div style="padding:40px 20px;text-align:center;color:#94A3B8;font-size:13px;">No data yet. Views appear as visitors browse the site.</div>
+        {% endif %}
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Section Breakdown Donut -->
+  <div style="display:grid;grid-template-columns:1fr 2fr;gap:20px;margin-bottom:24px;">
+
+    <div class="an-card">
+      <div class="an-card-head"><h3>Traffic by Section</h3></div>
+      <div style="padding:20px;display:flex;align-items:center;justify-content:center;">
+        <canvas id="sectionChart" height="220" style="max-width:220px;"></canvas>
+      </div>
+    </div>
+
+    <!-- Orders Timeline -->
+    <div class="an-card">
+      <div class="an-card-head"><h3>Orders Timeline — Last 14 Days</h3></div>
+      <div style="padding:20px;">
+        <canvas id="ordersChart" height="140"></canvas>
+      </div>
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+const data14   = {{ chart_data|safe }};
+const labels14 = {{ chart_labels|safe }};
+const data30   = {{ chart_data_30|safe }};
+const labels30 = {{ chart_labels_30|safe }};
+const orders14 = {{ order_chart|safe }};
+const orders30 = {{ order_chart_30|safe }};
+const secLabels = {{ section_labels|safe }};
+const secData   = {{ section_data|safe }};
+
+// --- Traffic chart ---
+const trafficCtx = document.getElementById('viewsChart').getContext('2d');
+const trafficChart = new Chart(trafficCtx, {
+  type: 'line',
+  data: {
+    labels: labels14,
+    datasets: [{
+      label: 'Page Views',
+      data: data14,
+      backgroundColor: 'rgba(26,60,94,.08)',
+      borderColor: '#1A3C5E',
+      borderWidth: 2.5,
+      pointBackgroundColor: '#1A3C5E',
+      pointRadius: 3,
+      pointHoverRadius: 5,
+      fill: true,
+      tension: 0.35,
+    }]
+  },
+  options: {
+    responsive: true,
+    plugins: {
+      legend: { display: false },
+      tooltip: {
+        backgroundColor: '#0F253B',
+        titleColor: '#C9882A',
+        bodyColor: '#E2E8F0',
+        padding: 10,
+        cornerRadius: 8,
+      }
+    },
+    scales: {
+      x: { grid:{ display:false }, ticks:{ font:{size:10}, color:'#94A3B8' } },
+      y: { grid:{ color:'#F1F5F9' }, ticks:{ font:{size:10}, color:'#94A3B8', stepSize:1 }, beginAtZero:true }
+    }
+  }
+});
+
+function setRange(days) {
+  const labels = days === 14 ? labels14 : labels30;
+  const vals   = days === 14 ? data14   : data30;
+  trafficChart.data.labels = labels;
+  trafficChart.data.datasets[0].data = vals;
+  trafficChart.update();
+  document.getElementById('chart-title').textContent = `Daily Views — Last ${days} Days`;
+  document.getElementById('btn14').classList.toggle('active', days === 14);
+  document.getElementById('btn30').classList.toggle('active', days === 30);
+}
+
+// --- Orders chart ---
+const SECTION_COLORS = ['#1A3C5E','#C9882A','#059669','#7C3AED','#0EA5E9','#F43F5E','#F59E0B','#10B981'];
+
+new Chart(document.getElementById('ordersChart').getContext('2d'), {
+  type: 'bar',
+  data: {
+    labels: labels14,
+    datasets: [{
+      label: 'Orders',
+      data: orders14,
+      backgroundColor: 'rgba(201,136,42,.18)',
+      borderColor: '#C9882A',
+      borderWidth: 2,
+      borderRadius: 5,
+      borderSkipped: false,
+    }]
+  },
+  options: {
+    responsive: true,
+    plugins: {
+      legend: { display: false },
+      tooltip: { backgroundColor:'#0F253B', titleColor:'#C9882A', bodyColor:'#E2E8F0', padding:10, cornerRadius:8 }
+    },
+    scales: {
+      x: { grid:{ display:false }, ticks:{ font:{size:10}, color:'#94A3B8' } },
+      y: { grid:{ color:'#F1F5F9' }, ticks:{ font:{size:10}, color:'#94A3B8', stepSize:1 }, beginAtZero:true }
+    }
+  }
+});
+
+// --- Section donut ---
+new Chart(document.getElementById('sectionChart').getContext('2d'), {
+  type: 'doughnut',
+  data: {
+    labels: secLabels,
+    datasets: [{
+      data: secData,
+      backgroundColor: SECTION_COLORS.slice(0, secLabels.length),
+      borderWidth: 2,
+      borderColor: '#fff',
+      hoverOffset: 6,
+    }]
+  },
+  options: {
+    responsive: true,
+    cutout: '65%',
+    plugins: {
+      legend: {
+        position: 'bottom',
+        labels: { font:{ size:10 }, color:'#64748B', padding:12, boxWidth:10 }
+      },
+      tooltip: { backgroundColor:'#0F253B', titleColor:'#C9882A', bodyColor:'#E2E8F0', padding:10, cornerRadius:8 }
+    }
+  }
+});
+</script>
+{% endblock %}

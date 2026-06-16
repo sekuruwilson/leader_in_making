@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% translate "Order Received" %} | {{ site_settings.author_name }}{% endblock %}
+
+{% block content %}
+<section class="min-h-[70vh] flex items-center py-20 bg-cream">
+    <div class="max-w-lg mx-auto w-full px-4 sm:px-6 text-center space-y-6">
+
+        <div class="w-16 h-16 bg-gold/10 rounded-full flex items-center justify-center mx-auto">
+            <svg class="w-8 h-8 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+        </div>
+
+        <h1 class="font-serif text-2xl font-bold text-navy">{% translate "Order Received!" %}</h1>
+
+        <div class="bg-white rounded-2xl shadow-md border border-slate-100 p-8 text-left space-y-4">
+            <h2 class="font-bold text-navy text-sm uppercase tracking-wider">{% translate "Your Order" %}</h2>
+            <div class="flex justify-between text-sm">
+                <span class="text-slate-500">{% translate "Book" %}</span>
+                <span class="font-semibold text-navy">{{ book.title }}</span>
+            </div>
+            <div class="flex justify-between text-sm">
+                <span class="text-slate-500">{% translate "Amount" %}</span>
+                <span class="font-semibold text-navy">${{ session.amount }} {{ session.currency }}</span>
+            </div>
+            <div class="flex justify-between text-sm">
+                <span class="text-slate-500">{% translate "Email" %}</span>
+                <span class="font-semibold text-navy">{{ session.buyer_email }}</span>
+            </div>
+        </div>
+
+        <div class="bg-amber-50 border border-amber-200 rounded-xl p-5 text-left space-y-2">
+            <p class="font-bold text-amber-800 text-sm">{% translate "Online payment not yet activated" %}</p>
+            <p class="text-amber-700 text-sm font-light leading-relaxed">
+                {% translate "Our secure online payment system is being activated. To complete your purchase, please use one of these options:" %}
+            </p>
+            <ul class="space-y-2 text-sm text-amber-700 font-light pt-1">
+                {% if book.whatsapp_link %}
+                <li class="flex items-start gap-2">
+                    <span class="font-bold mt-0.5">1.</span>
+                    <span>
+                        {% translate "Order via WhatsApp —" %}
+                        <a href="{{ book.whatsapp_link }}" target="_blank" rel="noopener" class="font-bold underline">{% translate "click here to chat" %}</a>
+                    </span>
+                </li>
+                {% endif %}
+                <li class="flex items-start gap-2">
+                    <span class="font-bold mt-0.5">2.</span>
+                    <span>
+                        {% translate "Contact us directly —" %}
+                        <a href="{% url 'core:contact' %}" class="font-bold underline">{% translate "send a message" %}</a>
+                        {% translate "with your order details." %}
+                    </span>
+                </li>
+            </ul>
+        </div>
+
+        <p class="text-slate-400 text-sm font-light">{% translate "Your order reference:" %} <code class="bg-slate-100 px-2 py-0.5 rounded text-xs font-mono text-navy">{{ session.session_id }}</code></p>
+
+        <a href="{% url 'books:bookstore' %}" class="inline-block text-navy hover:text-gold font-bold transition-colors text-sm">
+            ← {% translate "Back to Bookstore" %}
+        </a>
+    </div>
+</section>
+{% endblock %}

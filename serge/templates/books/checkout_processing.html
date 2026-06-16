@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% translate "Processing Payment" %} | {{ site_settings.author_name }}{% endblock %}
+
+{% block content %}
+<section class="min-h-[70vh] flex items-center py-20 bg-cream">
+    <div class="max-w-lg mx-auto w-full px-4 sm:px-6 text-center space-y-6">
+        <div class="w-16 h-16 bg-blue-50 rounded-full flex items-center justify-center mx-auto">
+            <svg class="w-8 h-8 text-blue-500 animate-spin" fill="none" viewBox="0 0 24 24">
+                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+            </svg>
+        </div>
+        <h1 class="font-serif text-2xl font-bold text-navy">{% translate "Processing your payment…" %}</h1>
+        <p class="text-slate-500 font-light leading-relaxed">
+            {% translate "Your payment is being verified. If it was successful, you'll receive your download link by email within a few minutes." %}
+        </p>
+        <p class="text-slate-400 text-sm font-light">
+            {% translate "Already paid and no email?" %}
+            <a href="{% url 'books:request_access' %}" class="text-navy font-bold hover:text-gold transition-colors">
+                {% translate "Request your access link here" %}
+            </a>
+        </p>
+        <a href="{% url 'core:contact' %}" class="inline-block text-slate-400 hover:text-navy font-semibold transition-colors text-sm">
+            {% translate "Need help? Contact us" %}
+        </a>
+    </div>
+</section>
+{% endblock %}

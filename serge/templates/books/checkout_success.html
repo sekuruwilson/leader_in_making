@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% translate "Payment Confirmed" %} | {{ site_settings.author_name }}{% endblock %}
+
+{% block content %}
+<section class="min-h-[70vh] flex items-center py-20 bg-cream">
+    <div class="max-w-lg mx-auto w-full px-4 sm:px-6 text-center space-y-6">
+        <div class="w-20 h-20 bg-emerald-50 rounded-full flex items-center justify-center mx-auto">
+            <svg class="w-10 h-10 text-emerald-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+        </div>
+        <h1 class="font-serif text-3xl font-bold text-navy">{% translate "Payment Confirmed!" %}</h1>
+        <p class="text-slate-500 font-light leading-relaxed">
+            {% translate "Thank you for your purchase. A secure download link has been sent to your email. Check your inbox — it may take a few minutes." %}
+        </p>
+        {% if book %}
+        <div class="bg-white rounded-xl border border-slate-100 shadow-md px-6 py-5">
+            <p class="text-sm text-slate-500 mb-1 font-light">{% translate "You purchased" %}</p>
+            <p class="font-serif text-lg font-bold text-navy">{{ book.title }}</p>
+        </div>
+        {% endif %}
+        <p class="text-slate-400 text-sm font-light">
+            {% translate "Didn't get the email?" %}
+            <a href="{% url 'books:request_access' %}" class="text-navy font-bold hover:text-gold transition-colors">
+                {% translate "Request your access link" %}
+            </a>
+        </p>
+        <a href="{% url 'books:bookstore' %}" class="inline-block text-slate-400 hover:text-navy font-semibold transition-colors text-sm">
+            ← {% translate "Back to Bookstore" %}
+        </a>
+    </div>
+</section>
+{% endblock %}
